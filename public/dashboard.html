@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SiteTrackr — Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="navbar-brand">Site<span>Trackr</span></div>
+        <ul class="navbar-links">
+            <li><a href="/dashboard" class="active">Dashboard</a></li>
+            <li><a href="/urls">Monitor</a></li>
+            <li><a href="/updates">Updates</a></li>
+            <li><a href="/history">History</a></li>
+            <li><a href="/settings">Settings</a></li>
+        </ul>
+        <div class="navbar-right">
+            <div class="toggle-wrap">
+                <span>Theme🌙</span>
+                <label class="toggle-switch">
+                    <input type="checkbox" class="dark-toggle" onchange="toggleDarkMode()">
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+            <div class="user-avatar" id="user-avatar">A</div>
+            <button class="btn btn-ghost" onclick="handleLogout()">Logout</button>
+        </div>
+    </nav>
+
+    <div class="page-wrapper">
+
+        <div class="page-header">
+            <div>
+                <h1 class="page-title">Dashboard</h1>
+                <p class="page-sub" id="welcome-msg">Welcome back!</p>
+            </div>
+            <a href="/urls" class="btn btn-primary">+ Add URL</a>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon blue">&#128279;</div>
+                <div class="stat-info">
+                    <p class="stat-num" id="total-urls">0</p>
+                    <p class="stat-label">Total URLs</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon green">&#9654;</div>
+                <div class="stat-info">
+                    <p class="stat-num" id="active-urls">0</p>
+                    <p class="stat-label">Active</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon amber">&#9646;</div>
+                <div class="stat-info">
+                    <p class="stat-num" id="paused-urls">0</p>
+                    <p class="stat-label">Paused</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon red">&#9679;</div>
+                <div class="stat-info">
+                    <p class="stat-num" id="unread-changes">0</p>
+                    <p class="stat-label">Unread Changes</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="dash-grid">
+
+            <div class="dash-panel">
+                <div class="panel-header">
+                    <h2 class="panel-title">Monitored URLs</h2>
+                    <a href="/urls" class="panel-link">View all</a>
+                </div>
+                <div id="urls-list" class="urls-list">
+                    <div class="empty-state">
+                        <p>&#128279;</p>
+                        <p>No URLs monitored yet</p>
+                        <a href="/urls" class="btn btn-primary mt-2">Add your first URL</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dash-panel">
+                <div class="panel-header">
+                    <h2 class="panel-title">Recent Changes</h2>
+                    <a href="/updates" class="panel-link">View all</a>
+                </div>
+                <div id="changes-list" class="changes-list">
+                    <div class="empty-state">
+                        <p>&#128203;</p>
+                        <p>No changes detected yet</p>
+                        <p class="text-muted mt-1">Changes will appear here once detected</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="js/api.js"></script>
+    <script src="js/darkmode.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SiteTrackr — Login</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+    <div class="auth-wrapper">
+
+        <div class="auth-left">
+            <div class="auth-brand">
+                <span class="brand-dot"></span>
+                SiteTrackr
+            </div>
+            <h1 class="auth-headline">Monitor any website.<br>Get alerted instantly.</h1>
+            <p class="auth-sub">Track price drops, job postings, news updates and any webpage change — automatically.</p>
+            <div class="auth-features">
+                <div class="auth-feature">
+                    <span class="feature-icon">&#10003;</span>
+                    Real-time change detection
+                </div>
+                <div class="auth-feature">
+                    <span class="feature-icon">&#10003;</span>
+                    Before &amp; after screenshot diff
+                </div>
+                <div class="auth-feature">
+                    <span class="feature-icon">&#10003;</span>
+                    Custom tags and categories
+                </div>
+                <div class="auth-feature">
+                    <span class="feature-icon">&#10003;</span>
+                    Per-URL check intervals
+                </div>
+            </div>
+        </div>
+
+        <div class="auth-right">
+            <div class="auth-card">
+
+                <div class="auth-tabs">
+                    <button class="auth-tab active" onclick="showTab('login')">Login</button>
+                    <button class="auth-tab" onclick="showTab('signup')">Sign Up</button>
+                </div>
+
+                <!-- Login Form -->
+                <div id="login-form" class="auth-form">
+                    <h2 class="form-title">Welcome back</h2>
+                    <p class="form-sub">Sign in to your SiteTrackr account</p>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="login-email" placeholder="you@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <div class="input-wrap">
+    <input type="password" id="login-password" placeholder="Your password">
+    <button class="eye-btn" onclick="togglePassword('login-password', this)" type="button">&#128065;</button>
+</div>
+                    </div>
+                    <div class="form-footer">
+                        <button class="forgot-link" onclick="showTab('forgot')">Forgot password?</button>
+                    </div>
+                    <button class="btn btn-primary w-100 mt-2" onclick="handleLogin()">
+                        Sign In
+                    </button>
+                    <div id="login-error" class="form-error hidden"></div>
+                </div>
+
+                <!-- Signup Form -->
+                <div id="signup-form" class="auth-form hidden">
+                    <h2 class="form-title">Create account</h2>
+                    <p class="form-sub">Start monitoring websites for free</p>
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="signup-name" placeholder="Akshara Varshini">
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="signup-email" placeholder="you@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <div class="input-wrap">
+    <input type="password" id="signup-password" placeholder="Min 6 characters">
+    <button class="eye-btn" onclick="togglePassword('signup-password', this)" type="button">&#128065;</button>
+</div>
+                    </div>
+                    <div class="form-group">
+                        <label>Confirm Password</label>
+                       <div class="input-wrap">
+    <input type="password" id="signup-confirm" placeholder="Repeat password">
+    <button class="eye-btn" onclick="togglePassword('signup-confirm', this)" type="button">&#128065;</button>
+</div>
+                    </div>
+                    <button class="btn btn-primary w-100 mt-2" onclick="handleSignup()">
+                        Create Account
+                    </button>
+                    <div id="signup-error" class="form-error hidden"></div>
+                </div>
+
+                <!-- Forgot Password Form -->
+               <!-- Forgot Password Form -->
+<div id="forgot-form" class="auth-form hidden">
+    <button class="back-btn" onclick="showTab('login')">&#8592; Back to login</button>
+
+    <!-- Step 1: Enter Email -->
+    <div id="forgot-step-1">
+        <h2 class="form-title">Forgot Password</h2>
+        <p class="form-sub">Enter your email to recover your account</p>
+        <div class="form-group">
+            <label>Email address</label>
+            <input type="email" id="forgot-email" placeholder="Enter your email address">
+        </div>
+        <button class="btn btn-primary w-100 mt-2" onclick="handleForgotStep1()">
+            Continue
+        </button>
+        <div id="step1-error" class="form-error hidden"></div>
+    </div>
+
+    <!-- Step 2: Recovery Options -->
+    <div id="forgot-step-2" class="hidden">
+        <h2 class="form-title">Select Recovery Method</h2>
+        <p class="form-sub" id="recovery-email-display">Choose how to recover your account</p>
+        <div class="recovery-options">
+            <button class="recovery-option" onclick="selectRecovery('otp-email')">
+                <div class="recovery-icon blue">&#9993;</div>
+                <div class="recovery-text">
+                    <p class="recovery-title">Send OTP via Email</p>
+                    <p class="recovery-sub">Get a 6-digit code to your email</p>
+                </div>
+                <span class="recovery-arrow">&#8250;</span>
+            </button>
+            <button class="recovery-option" onclick="selectRecovery('otp-whatsapp')">
+                <div class="recovery-icon green">&#128241;</div>
+                <div class="recovery-text">
+                    <p class="recovery-title">Send OTP via WhatsApp</p>
+                    <p class="recovery-sub">Get a 6-digit code on WhatsApp</p>
+                </div>
+                <span class="recovery-arrow">&#8250;</span>
+            </button>
+            <button class="recovery-option" onclick="selectRecovery('reset-link')">
+                <div class="recovery-icon purple">&#128279;</div>
+                <div class="recovery-text">
+                    <p class="recovery-title">Send Reset Link via Email</p>
+                    <p class="recovery-sub">Get a password reset link</p>
+                </div>
+                <span class="recovery-arrow">&#8250;</span>
+            </button>
+            <button class="recovery-option" onclick="selectRecovery('support')">
+                <div class="recovery-icon amber">&#127911;</div>
+                <div class="recovery-text">
+                    <p class="recovery-title">Contact Support</p>
+                    <p class="recovery-sub">Get help from our team</p>
+                </div>
+                <span class="recovery-arrow">&#8250;</span>
+            </button>
+        </div>
+        <button class="back-step-btn" onclick="goToStep(1)">&#8592; Change email</button>
+    </div>
+
+    <!-- Step 3a: OTP Input -->
+    <div id="forgot-step-3-otp" class="hidden">
+        <h2 class="form-title">Enter OTP</h2>
+        <p class="form-sub" id="otp-sent-msg">We sent a 6-digit code to your email</p>
+        <div id="otp-demo-box" class="otp-demo-box hidden">
+    <p class="otp-demo-label">Your OTP code (demo mode):</p>
+    <p id="otp-demo-code" class="otp-demo-code"></p>
+    <p class="otp-demo-hint">In production this would be sent to your email/WhatsApp</p>
+</div>
+        <div class="otp-container">
+            <input class="otp-box" type="text" maxlength="1" oninput="otpMove(this, 0)">
+            <input class="otp-box" type="text" maxlength="1" oninput="otpMove(this, 1)">
+            <input class="otp-box" type="text" maxlength="1" oninput="otpMove(this, 2)">
+            <input class="otp-box" type="text" maxlength="1" oninput="otpMove(this, 3)">
+            <input class="otp-box" type="text" maxlength="1" oninput="otpMove(this, 4)">
+            <input class="otp-box" type="text" maxlength="1" oninput="otpMove(this, 5)">
+        </div>
+        <div id="otp-timer" class="otp-timer">Resend code in <span id="timer-count">30</span>s</div>
+        <button id="resend-btn" class="resend-btn hidden" onclick="handleResend()">Resend Code</button>
+        <button class="btn btn-primary w-100 mt-2" onclick="handleVerifyOTP()">Verify OTP</button>
+        <div id="otp-error" class="form-error hidden"></div>
+        <button class="back-step-btn" onclick="goToStep(2)">&#8592; Back</button>
+    </div>
+
+    <!-- Step 3b: Reset Link Sent -->
+    <div id="forgot-step-3-link" class="hidden">
+        <div class="success-state">
+            <div class="success-icon">&#10003;</div>
+            <h2 class="form-title">Reset Link Sent!</h2>
+            <p class="form-sub">We sent a password reset link to your email. Check your inbox and follow the link to reset your password.</p>
+            <div class="info-box">
+                <p>&#128238; Check your spam folder if you don't see the email within a few minutes.</p>
+            </div>
+            <button class="btn btn-primary w-100 mt-3" onclick="showTab('login')">Back to Login</button>
+        </div>
+        <button class="back-step-btn" onclick="goToStep(2)">&#8592; Try another method</button>
+    </div>
+
+    <!-- Step 3c: Contact Support -->
+    <div id="forgot-step-3-support" class="hidden">
+        <div class="success-state">
+            <div class="success-icon amber-icon">&#127911;</div>
+            <h2 class="form-title">Contact Support</h2>
+            <p class="form-sub">Our support team is here to help you recover your account.</p>
+            <div class="support-options">
+                <a href="mailto:support@sitetrackr.io" class="support-link">
+                    <span>&#9993;</span> support@sitetrackr.io
+                </a>
+            </div>
+            <div class="info-box mt-2">
+                <p>&#9432; Please include your registered email address when contacting support.</p>
+            </div>
+            <button class="btn btn-primary w-100 mt-3" onclick="showTab('login')">Back to Login</button>
+        </div>
+        <button class="back-step-btn" onclick="goToStep(2)">&#8592; Try another method</button>
+    </div>
+
+    <!-- Step 4: New Password (after OTP verified) -->
+    <div id="forgot-step-4" class="hidden">
+        <div class="verified-badge">&#10003; OTP Verified</div>
+        <h2 class="form-title">Set New Password</h2>
+        <p class="form-sub">Choose a strong new password for your account</p>
+        <div class="form-group">
+            <label>New Password</label>
+           <div class="input-wrap">
+    <input type="password" id="new-password-final" placeholder="Min 6 characters">
+    <button class="eye-btn" onclick="togglePassword('new-password-final', this)" type="button">&#128065;</button>
+</div>
+        </div>
+        <div class="form-group">
+            <label>Confirm New Password</label>
+           <div class="input-wrap">
+    <input type="password" id="confirm-password-final" placeholder="Repeat new password">
+    <button class="eye-btn" onclick="togglePassword('confirm-password-final', this)" type="button">&#128065;</button>
+</div>
+        </div>
+        <button class="btn btn-primary w-100 mt-2" onclick="handleFinalReset()">
+            Reset Password
+        </button>
+        <div id="reset-error" class="form-error hidden"></div>
+    </div>
+
+</div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/darkmode.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SiteTrackr — Settings</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/settings.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="navbar-brand">Site<span>Trackr</span></div>
+        <ul class="navbar-links">
+            <li><a href="/dashboard">Dashboard</a></li>
+            <li><a href="/urls">Monitor</a></li>
+            <li><a href="/updates">Updates</a></li>
+            <li><a href="/history">History</a></li>
+            <li><a href="/settings" class="active">Settings</a></li>
+        </ul>
+        <div class="navbar-right">
+            <div class="toggle-wrap">
+                <span>Theme🌙</span>
+                <label class="toggle-switch">
+                    <input type="checkbox" class="dark-toggle" onchange="toggleDarkMode()">
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+            <div class="user-avatar" id="user-avatar">A</div>
+            <button class="btn btn-ghost" onclick="handleLogout()">Logout</button>
+        </div>
+    </nav>
+
+    <div class="page-wrapper">
+
+        <div class="page-header">
+            <div>
+                <h1 class="page-title">Settings</h1>
+                <p class="page-sub">Manage your account and preferences</p>
+            </div>
+        </div>
+
+        <div class="settings-grid">
+
+            <!-- Profile -->
+            <div class="settings-card">
+                <div class="settings-card-header">
+                    <div class="settings-icon blue">&#128100;</div>
+                    <div>
+                        <h2 class="settings-card-title">Profile</h2>
+                        <p class="settings-card-sub">Update your name and email</p>
+                    </div>
+                </div>
+                <div class="settings-card-body">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="profile-name" placeholder="Your name">
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="profile-email" placeholder="your@email.com" disabled>
+                        <p class="field-hint">Email cannot be changed</p>
+                    </div>
+                    <button class="btn btn-primary" onclick="handleUpdateProfile()">
+                        Save Profile
+                    </button>
+                </div>
+            </div>
+
+            <!-- Appearance -->
+            <div class="settings-card">
+                <div class="settings-card-header">
+                    <div class="settings-icon purple">&#127769;</div>
+                    <div>
+                        <h2 class="settings-card-title">Appearance</h2>
+                        <p class="settings-card-sub">Customize how SiteTrackr looks</p>
+                    </div>
+                </div>
+                <div class="settings-card-body">
+                    <div class="pref-row">
+                        <div>
+                            <p class="pref-label">Dark Mode</p>
+                            <p class="pref-sub">Switch between light and dark theme</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="dark-mode-toggle" class="dark-toggle" onchange="handleDarkModeToggle(this.checked)">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Monitoring Defaults -->
+            <div class="settings-card">
+                <div class="settings-card-header">
+                    <div class="settings-icon green">&#9200;</div>
+                    <div>
+                        <h2 class="settings-card-title">Monitoring Defaults</h2>
+                        <p class="settings-card-sub">Default settings for new URLs</p>
+                    </div>
+                </div>
+                <div class="settings-card-body">
+                    <div class="form-group">
+                        <label>Default Check Interval</label>
+                        <select id="default-interval">
+                            <option value="15">Every 15 minutes</option>
+                            <option value="30">Every 30 minutes</option>
+                            <option value="60" selected>Every 1 hour</option>
+                            <option value="360">Every 6 hours</option>
+                            <option value="720">Every 12 hours</option>
+                            <option value="1440">Every day</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary" onclick="handleSaveSettings()">
+                        Save Defaults
+                    </button>
+                </div>
+            </div>
+
+            <!-- Notifications -->
+            <div class="settings-card">
+                <div class="settings-card-header">
+                    <div class="settings-icon amber">&#128276;</div>
+                    <div>
+                        <h2 class="settings-card-title">Notifications</h2>
+                        <p class="settings-card-sub">Choose how you get alerted</p>
+                    </div>
+                </div>
+                <div class="settings-card-body">
+                    <div class="pref-row">
+                        <div>
+                            <p class="pref-label">Email Notifications</p>
+                            <p class="pref-sub">Get emailed when a change is detected</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="notif-email" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="pref-divider"></div>
+                    <div class="pref-row">
+                        <div>
+                            <p class="pref-label">Telegram Notifications</p>
+                            <p class="pref-sub">Get Telegram messages for changes</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="notif-telegram" onchange="toggleTelegram(this.checked)">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div id="telegram-input" class="hidden mt-2">
+                        <div class="form-group">
+                            <label>Telegram Chat ID</label>
+                            <input type="text" id="telegram-chat-id" placeholder="Your Telegram chat ID">
+                        </div>
+                    </div>
+                    <button class="btn btn-primary mt-2" onclick="handleSaveSettings()">
+                        Save Notifications
+                    </button>
+                </div>
+            </div>
+
+            <!-- Danger Zone -->
+            <div class="settings-card danger-card">
+                <div class="settings-card-header">
+                    <div class="settings-icon red">&#9888;</div>
+                    <div>
+                        <h2 class="settings-card-title">Danger Zone</h2>
+                        <p class="settings-card-sub">Irreversible actions — proceed carefully</p>
+                    </div>
+                </div>
+                <div class="settings-card-body">
+                    <div class="danger-row">
+                        <div>
+                            <p class="pref-label">Delete Account</p>
+                            <p class="pref-sub">Permanently delete your account and all data</p>
+                        </div>
+                        <button class="btn btn-danger" onclick="handleDeleteAccount()">
+                            Delete Account
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="js/api.js"></script>
+    <script src="js/darkmode.js"></script>
+    <script src="js/settings.js"></script>
+</body>
+</html>

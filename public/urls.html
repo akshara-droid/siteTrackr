@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SiteTrackr — Monitor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/urls.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="navbar-brand">Site<span>Trackr</span></div>
+        <ul class="navbar-links">
+            <li><a href="/dashboard">Dashboard</a></li>
+            <li><a href="/urls" class="active">Monitor</a></li>
+            <li><a href="/updates">Updates</a></li>
+            <li><a href="/history">History</a></li>
+            <li><a href="/settings">Settings</a></li>
+        </ul>
+        <div class="navbar-right">
+            <div class="toggle-wrap">
+                <span>🌙</span>
+                <label class="toggle-switch">
+                    <input type="checkbox" class="dark-toggle" onchange="toggleDarkMode()">
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+            <div class="user-avatar" id="user-avatar">A</div>
+            <button class="btn btn-ghost" onclick="handleLogout()">Logout</button>
+        </div>
+    </nav>
+
+    <div class="page-wrapper">
+
+        <div class="page-header">
+            <div>
+                <h1 class="page-title">Monitor URLs</h1>
+                <p class="page-sub">Add websites to monitor and get alerted when they change</p>
+            </div>
+            <button class="btn btn-primary" onclick="openAddModal()">+ Add URL</button>
+        </div>
+
+        <div class="filter-bar">
+            <input type="text" id="search-input" placeholder="Search URLs..." oninput="filterUrls()">
+            <select id="tag-filter" onchange="filterUrls()">
+                <option value="">All Tags</option>
+            </select>
+            <select id="status-filter" onchange="filterUrls()">
+                <option value="">All Status</option>
+                <option value="active">Active</option>
+                <option value="paused">Paused</option>
+            </select>
+        </div>
+
+        <div id="urls-container" class="urls-container">
+            <div class="empty-state card">
+                <p style="font-size:40px">&#128279;</p>
+                <p>No URLs added yet</p>
+                <p class="text-muted">Click Add URL to start monitoring</p>
+                <button class="btn btn-primary mt-2" onclick="openAddModal()">+ Add URL</button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Add URL Modal -->
+    <div id="add-modal" class="modal-overlay hidden">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Add URL to Monitor</h2>
+                <button class="modal-close" onclick="closeAddModal()">&#10005;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Website URL *</label>
+                    <input type="url" id="add-url" placeholder="https://example.com/product">
+                </div>
+                <div class="form-group">
+                    <label>Label (optional)</label>
+                    <input type="text" id="add-label" placeholder="My favourite product">
+                </div>
+                <div class="form-group">
+                    <label>Tag / Category</label>
+                    <select id="add-tag">
+                        <option value="">No tag</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Check Interval</label>
+                    <select id="add-interval">
+                        <option value="15">Every 15 minutes</option>
+                        <option value="30">Every 30 minutes</option>
+                        <option value="60" selected>Every 1 hour</option>
+                        <option value="360">Every 6 hours</option>
+                        <option value="720">Every 12 hours</option>
+                        <option value="1440">Every day</option>
+                    </select>
+                </div>
+                <div id="add-error" class="form-error hidden"></div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeAddModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="handleAddUrl()">Start Monitoring</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Tag Modal -->
+    <div id="tag-modal" class="modal-overlay hidden">
+        <div class="modal modal-sm">
+            <div class="modal-header">
+                <h2>Create Custom Tag</h2>
+                <button class="modal-close" onclick="closeTagModal()">&#10005;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Tag Name *</label>
+                    <input type="text" id="new-tag-name" placeholder="e.g. Crypto, Sports, Travel">
+                </div>
+                <div class="form-group">
+                    <label>Color</label>
+                    <div class="color-options">
+                        <div class="color-opt selected" style="background:#378ADD" data-color="#378ADD"></div>
+                        <div class="color-opt" style="background:#1D9E75" data-color="#1D9E75"></div>
+                        <div class="color-opt" style="background:#EF9F27" data-color="#EF9F27"></div>
+                        <div class="color-opt" style="background:#E24B4A" data-color="#E24B4A"></div>
+                        <div class="color-opt" style="background:#D4537E" data-color="#D4537E"></div>
+                        <div class="color-opt" style="background:#7F77DD" data-color="#7F77DD"></div>
+                    </div>
+                </div>
+                <div id="tag-error" class="form-error hidden"></div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeTagModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="handleCreateTag()">Create Tag</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="js/api.js"></script>
+    <script src="js/darkmode.js"></script>
+    <script src="js/urls.js"></script>
+</body>
+</html>

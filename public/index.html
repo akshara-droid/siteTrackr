@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SiteTrackr — Monitor Any Website</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="navbar-brand">Site<span>Trackr</span></div>
+        <ul class="navbar-links">
+            <li><a href="#features">Features</a></li>
+            <li><a href="#how">How it works</a></li>
+        </ul>
+        <div class="navbar-right">
+            <div class="toggle-wrap">
+                <span>Theme🌙</span>
+                <label class="toggle-switch">
+                    <input type="checkbox" class="dark-toggle" onchange="toggleDarkMode()">
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+            <a href="/auth" class="btn btn-outline">Login</a>
+            <a href="/auth" class="btn btn-primary">Get Started</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-bg">
+            <div class="hero-blob blob1"></div>
+            <div class="hero-blob blob2"></div>
+            <div class="hero-blob blob3"></div>
+            <div class="hero-grid"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-badge">Website Change Monitor</div>
+            <h1 class="hero-title">
+                Never miss a<br>
+                <span class="hero-highlight">website change</span><br>
+                again.
+            </h1>
+            <p class="hero-desc">
+                SiteTrackr watches your favourite websites 24/7 and alerts you the moment anything changes — prices, job postings, news, stock availability and more.
+            </p>
+            <div class="hero-actions">
+                <a href="/auth" class="btn btn-primary hero-btn">Start Monitoring Free</a>
+                <a href="#how" class="btn btn-outline hero-btn">See How It Works</a>
+            </div>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <span class="stat-num">24/7</span>
+                    <span class="stat-label">Monitoring</span>
+                </div>
+                <div class="hero-stat-divider"></div>
+                <div class="hero-stat">
+                    <span class="stat-num">instant</span>
+                    <span class="stat-label">Alerts</span>
+                </div>
+                <div class="hero-stat-divider"></div>
+                <div class="hero-stat">
+                    <span class="stat-num">any</span>
+                    <span class="stat-label">Website</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="mock-card">
+                <div class="mock-header">
+                    <div class="mock-dot red"></div>
+                    <div class="mock-dot yellow"></div>
+                    <div class="mock-dot green"></div>
+                    <span class="mock-url">amazon.com/product</span>
+                </div>
+                <div class="mock-body">
+                    <div class="mock-label">Price changed!</div>
+                    <div class="mock-price-row">
+                        <span class="mock-old">₹49,999</span>
+                        <span class="mock-arrow">→</span>
+                        <span class="mock-new">₹44,999</span>
+                    </div>
+                    <div class="mock-time">Detected 2 minutes ago</div>
+                    <div class="mock-bar">
+                        <div class="mock-bar-fill"></div>
+                    </div>
+                    <div class="mock-tags">
+                        <span class="mock-tag">Products</span>
+                        <span class="mock-tag active">Change detected</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features" id="features">
+        <div class="section-label">Features</div>
+        <h2 class="section-title">Everything you need to stay informed</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon-wrap blue">
+                    <span>&#128247;</span>
+                </div>
+                <h3>Screenshot Diff</h3>
+                <p>Drag a slider to compare before and after screenshots side by side. See exactly what changed visually.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon-wrap green">
+                    <span>&#9200;</span>
+                </div>
+                <h3>Custom Intervals</h3>
+                <p>Set different check frequencies per URL — every 15 minutes, hourly, or daily depending on how critical it is.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon-wrap amber">
+                    <span>&#127991;</span>
+                </div>
+                <h3>Tags and Categories</h3>
+                <p>Organise your URLs with predefined tags like Products, Jobs, News or create your own custom categories.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon-wrap teal">
+                    <span>&#9646;</span>
+                </div>
+                <h3>Pause and Resume</h3>
+                <p>Temporarily stop monitoring any URL without deleting it. Resume with one click whenever you need.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon-wrap purple">
+                    <span>&#128203;</span>
+                </div>
+                <h3>Full History</h3>
+                <p>Every change is saved permanently. Filter by URL, tag, or date and compare any two snapshots.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon-wrap pink">
+                    <span>&#127769;</span>
+                </div>
+                <h3>Dark Mode</h3>
+                <p>Easy on the eyes with a beautiful dark mode that syncs across all pages and remembers your preference.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="how" id="how">
+        <div class="section-label">How It Works</div>
+        <h2 class="section-title">Up and running in 3 steps</h2>
+        <div class="steps-grid">
+            <div class="step-card">
+                <div class="step-num">1</div>
+                <h3>Add a URL</h3>
+                <p>Paste any website URL, give it a label, pick a tag and set how often you want it checked.</p>
+            </div>
+            <div class="step-arrow">→</div>
+            <div class="step-card">
+                <div class="step-num">2</div>
+                <h3>We watch it</h3>
+                <p>SiteTrackr automatically visits the page at your chosen interval and takes a full screenshot.</p>
+            </div>
+            <div class="step-arrow">→</div>
+            <div class="step-card">
+                <div class="step-num">3</div>
+                <h3>Get alerted</h3>
+                <p>The moment anything changes you see it in your dashboard with a before and after comparison.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <h2>Start monitoring for free</h2>
+        <p>No credit card needed. Set up in under 2 minutes.</p>
+        <a href="/auth" class="btn btn-primary hero-btn">Create Free Account</a>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-brand">Site<span>Trackr</span></div>
+        <p class="footer-copy">Built with Node.js — Monitor smarter, not harder.</p>
+    </footer>
+
+    <script src="js/darkmode.js"></script>
+    <script src="js/home.js"></script>
+</body>
+</html>
